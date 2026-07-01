@@ -1,0 +1,45 @@
+# Full-stack orchestration for the MagicQC fabric-defect pipeline.
+# NOTE: the edge service is NOT containerized here — it runs on the shop-floor
+# edge PC with the OAK-1-W camera attached and POSTs to the backend over the LAN.
+#
+#   docker compose up --build
+#   backend  -> http://localhost:8000
+#   frontend -> http://localhost:3000
+services:
+  db:
+    image: mysql:8
+    environment:
+      MYSQL_DATABASE: magicqc
+      MYSQL_ROOT_PASSWORD: magicqc
+    ports: ["3306:3306"]
+    volumes: ["db_data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pmagicqc"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    command: sh -c "python manage.py migrate && python manage.py runserver 0.0.0.0:8000"
+    environment:
+      DB_ENGINE: mysql
+      DB_NAME: magicqc
+      DB_USER: root
+      DB_PASSWORD: magicqc
+      DB_HOST: db
+      DB_PORT: "3306"
+    ports: ["8000:8000"]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  frontend:
+    build: ./frontend
+    environment:
+      NEXT_PUBLIC_API_BASE: http://localhost:8000
+    ports: ["3000:3000"]
+    depends_on: [backend]
+
+volumes:
+  db_data:

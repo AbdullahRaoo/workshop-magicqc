@@ -1,0 +1,13 @@
+# Edge service — core (works with synthetic source + synthetic detector)
+numpy
+requests
+
+# --- Deployment extras (uncomment on the shop-floor edge PC) ---
+# opencv-python        # FolderSource / frame handling
+# depthai==3.3.0       # OAK-1-W camera (source=oak)
+# ultralytics          # YOLO26 inference (detector=yolo); pulls in torch
+#
+# MindVision camera (source=mindvision):
+#   - No pip package. Install the MindVision SDK/driver (provides the native
+#     MVCAMSDK_X64.dll / libMVSDK.so), and keep mvsdk.py at the repo root
+#     (already present). The edge service auto-adds the repo root to sys.path.

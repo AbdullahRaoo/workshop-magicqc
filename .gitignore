@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+# Backend
+backend/*.sqlite3
+backend/server.log
+# Edge service
+edge_service/event_buffer.jsonl
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/dev.log
+# Datasets / runs
+dataset/
+runs/

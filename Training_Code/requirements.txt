@@ -1,0 +1,14 @@
+# Core for capture.py (dataset collection) + test_model.py (live model test)
+numpy
+opencv-python          # GUI preview windows (namedWindow/imshow) — NOT the -headless build
+ultralytics            # YOLO26 inference in test_model.py (pulls in torch)
+
+# OAK-D camera  (--camera oak)
+depthai==3.3.0
+depthai-nodes==0.4.0
+
+# MindVision camera  (--camera mindvision):
+#   Install the MindVision SDK/driver on the machine (provides the native
+#   MVCAMSDK_X64.dll / libMVSDK.so). mvsdk.py already sits at the repo root.
+
+python-dotenv

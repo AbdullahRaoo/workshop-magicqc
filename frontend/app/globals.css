@@ -1,0 +1,87 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --paper: #ffffff;
+  --mist: #f4f6f9;
+  --mist-2: #eef1f6;
+  --line: #e2e7ee;
+  --ink: #0e1726;
+  --ink-soft: #5a6472;
+  --ink-faint: #8a94a6;
+  --brand: #e8a317;        /* MagicQC amber */
+  --brand-deep: #b9791a;
+  --pass: #15803d;
+  --pass-bg: #e8f6ec;
+  --fail: #dc2626;
+  --fail-bg: #fdecec;
+  --hole: #dc2626;
+  --oil_stain: #b45309;
+  --color_stain: #7c3aed;
+  --shadow: 0 1px 2px rgba(14, 23, 38, .04), 0 8px 24px rgba(14, 23, 38, .05);
+  --radius: 14px;
+
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .display { font-family: var(--font-display); margin: 0; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--pass);
+  box-shadow: 0 0 0 0 rgba(21, 128, 61, .5);
+  animation: pulse 1.8s infinite;
+}
+.live-dot.off { background: var(--ink-faint); animation: none; }
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(21,128,61,.5); }
+  70% { box-shadow: 0 0 0 7px rgba(21,128,61,0); }
+  100% { box-shadow: 0 0 0 0 rgba(21,128,61,0); }
+}
+
+.wrap { max-width: 1240px; margin: 0 auto; padding: 22px 24px 48px; }
+.grid-hero { display: grid; grid-template-columns: 1.7fr 1fr; gap: 18px; }
+.grid-kpi  { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.grid-2    { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.stack     { display: grid; gap: 18px; }
+
+@media (max-width: 900px) {
+  .grid-hero, .grid-2 { grid-template-columns: 1fr; }
+  .grid-kpi { grid-template-columns: repeat(2, 1fr); }
+}
+
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot { animation: none; }
+  * { transition: none !important; }
+}
